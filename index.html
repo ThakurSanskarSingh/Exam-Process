@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Process Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 28px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #38a169;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+
+        .content-area {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-height: 500px;
+        }
+
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .exam-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .exam-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .exam-card h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .exam-info {
+            color: #718096;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .exam-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .question-container {
+            margin: 20px 0;
+        }
+
+        .question {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .question h4 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f7fafc;
+        }
+
+        .option input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .timer {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: #f56565;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .timer.warning {
+            background: #ed8936;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .submit-section {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .result-card h2 {
+            font-size: 48px;
+            margin: 10px 0;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .result-item {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .result-item h4 {
+            color: #2d3748;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .result-item p {
+            color: #667eea;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .answer-review {
+            margin-top: 30px;
+        }
+
+        .answer-item {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #cbd5e0;
+        }
+
+        .answer-item.correct {
+            border-left-color: #48bb78;
+            background: #f0fff4;
+        }
+
+        .answer-item.incorrect {
+            border-left-color: #f56565;
+            background: #fff5f5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        .status-completed {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-pending {
+            background: #feebc8;
+            color: #7c2d12;
+        }
+
+        @media (max-width: 768px) {
+            .exam-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer {
+                top: auto;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Exam Process Portal</h1>
+            <div class="nav-buttons">
+                <button class="btn-primary" onclick="app.showDashboard()">Dashboard</button>
+                <button class="btn-secondary" onclick="app.showResults()">My Results</button>
+            </div>
+        </header>
+
+        <div class="content-area" id="contentArea">
+            <!-- Content will be dynamically loaded here -->
+        </div>
+    </div>
+
+    <script>
+        // Main Application Object
+        const app = {
+            examTimer: null,
+            timeRemaining: 0,
+            currentExamId: null,
+
+            // Initialize sample exam data
+            initializeExams() {
+                if (!localStorage.getItem('exams')) {
+                    const sampleExams = [
+                        {
+                            id: 1,
+                            subject: "Mathematics",
+                            duration: 30,
+                            totalMarks: 40,
+                            questions: [
+                                {
+                                    id: 1,
+                                    question: "What is 15 + 27?",
+                                    options: ["40", "42", "45", "52"],
+                                    correct: 1
+                                },
+                                {
+                                    id: 2,
+                                    question: "What is the square root of 144?",
+                                    options: ["10", "11", "12", "14"],
+                                    correct: 2
+                                },
+                                {
+                                    id: 3,
+                                    question: "What is 8 × 7?",
+                                    options: ["54", "56", "58", "60"],
+                                    correct: 1
+                                },
+                                {
+                                    id: 4,
+                                    question: "What is 100 ÷ 4?",
+                                    options: ["20", "25", "30", "35"],
+                                    correct: 1
+                                }
+                            ]
+                        },
+                        {
+                            id: 2,
+                            subject: "Science",
+                            duration: 25,
+                            totalMarks: 30,
+                            questions: [
+                                {
+                                    id: 1,
+                                    question: "What is the chemical symbol for water?",
+                                    options: ["H2O", "CO2", "O2", "N2"],
+                                    correct: 0
+                                },
+                                {
+                                    id: 2,
+                                    question: "How many planets are in our solar system?",
+                                    options: ["7", "8", "9", "10"],
+                                    correct: 1
+                                },
+                                {
+                                    id: 3,
+                                    question: "What is the speed of light?",
+                                    options: ["300,000 km/s", "150,000 km/s", "450,000 km/s", "600,000 km/s"],
+                                    correct: 0
+                                }
+                            ]
+                        },
+                        {
+                            id: 3,
+                            subject: "English",
+                            duration: 20,
+                            totalMarks: 30,
+                            questions: [
+                                {
+                                    id: 1,
+                                    question: "What is a synonym for 'happy'?",
+                                    options: ["Sad", "Joyful", "Angry", "Tired"],
+                                    correct: 1
+                                },
+                                {
+                                    id: 2,
+                                    question: "Which is the correct spelling?",
+                                    options: ["Recieve", "Receive", "Receve", "Receeve"],
+                                    correct: 1
+                                },
+                                {
+                                    id: 3,
+                                    question: "What is the plural of 'child'?",
+                                    options: ["Childs", "Children", "Childrens", "Childes"],
+                                    correct: 1
+                                }
+                            ]
+                        }
+                    ];
+                    localStorage.setItem('exams', JSON.stringify(sampleExams));
+                }
+            },
+
+            // Get all exams
+            getExams() {
+                try {
+                    return JSON.parse(localStorage.getItem('exams') || '[]');
+                } catch (e) {
+                    console.error('Error parsing exams:', e);
+                    return [];
+                }
+            },
+
+            // Get exam by ID
+            getExamById(id) {
+                const exams = this.getExams();
+                return exams.find(exam => exam.id === parseInt(id));
+            },
+
+            // Get submission status
+            getSubmissionStatus(examId) {
+                try {
+                    const submissions = JSON.parse(localStorage.getItem('submissions') || '{}');
+                    return submissions[examId] || null;
+                } catch (e) {
+                    console.error('Error parsing submissions:', e);
+                    return null;
+                }
+            },
+
+            // Save submission
+            saveSubmission(examId, answers, score) {
+                try {
+                    const submissions = JSON.parse(localStorage.getItem('submissions') || '{}');
+                    submissions[examId] = {
+                        answers: answers,
+                        score: score,
+                        timestamp: new Date().toISOString()
+                    };
+                    localStorage.setItem('submissions', JSON.stringify(submissions));
+                    return true;
+                } catch (e) {
+                    console.error('Error saving submission:', e);
+                    return false;
+                }
+            },
+
+            // Show Dashboard
+            showDashboard() {
+                // Clear timer if exists
+                if (this.examTimer) {
+                    clearInterval(this.examTimer);
+                    this.examTimer = null;
+                }
+
+                const exams = this.getExams();
+                let html = '<h2 style="margin-bottom: 20px; color: #2d3748;">Available Exams</h2>';
+                html += '<div class="exam-grid">';
+                
+                exams.forEach(exam => {
+                    const submission = this.getSubmissionStatus(exam.id);
+                    const status = submission ? 
+                        '<span class="status-badge status-completed">Completed</span>' : 
+                        '<span class="status-badge status-pending">Not Attempted</span>';
+                    
+                    html += `
+                        <div class="exam-card">
+                            <h3>${exam.subject} ${status}</h3>
+                            <div class="exam-info">⏱️ Duration: ${exam.duration} minutes</div>
+                            <div class="exam-info">📝 Total Marks: ${exam.totalMarks}</div>
+                            <div class="exam-info">❓ Questions: ${exam.questions.length}</div>
+                            <div class="exam-actions">
+                                ${!submission ? 
+                                    `<button class="btn-primary" onclick="app.startExam(${exam.id})">Start Exam</button>` :
+                                    `<button class="btn-secondary" onclick="app.viewResult(${exam.id})">View Result</button>
+                                     <button class="btn-danger" onclick="app.deleteResult(${exam.id})">Retake</button>`
+                                }
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+                document.getElementById('contentArea').innerHTML = html;
+            },
+
+            // Format time helper
+            formatTime(seconds) {
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                return `${mins}:${secs.toString().padStart(2, '0')}`;
+            },
+
+            // Start Exam
+            startExam(examId) {
+                const exam = this.getExamById(examId);
+                if (!exam) {
+                    alert('Exam not found!');
+                    return;
+                }
+
+                this.currentExamId = examId;
+                this.timeRemaining = exam.duration * 60; // Convert to seconds
+                
+                let html = `
+                    <div class="timer" id="timer">${this.formatTime(this.timeRemaining)}</div>
+                    <h2 style="margin-bottom: 20px; color: #2d3748;">${exam.subject} Exam</h2>
+                    <p style="color: #718096; margin-bottom: 30px;">Answer all questions. The exam will auto-submit when time expires.</p>
+                    <form id="examForm">
+                        <div class="question-container">
+                `;
+
+                exam.questions.forEach((q, index) => {
+                    html += `
+                        <div class="question">
+                            <h4>Question ${index + 1}: ${q.question}</h4>
+                            <div class="options">
+                    `;
+                    
+                    q.options.forEach((option, optIndex) => {
+                        html += `
+                            <label class="option">
+                                <input type="radio" name="question_${q.id}" value="${optIndex}">
+                                <span>${option}</span>
+                            </label>
+                        `;
+                    });
+                    
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                        <div class="submit-section">
+                            <button type="button" class="btn-primary" onclick="app.submitExam()" style="font-size: 16px; padding: 12px 40px;">
+                                Submit Exam
+                            </button>
+                        </div>
+                    </form>
+                `;
+
+                document.getElementById('contentArea').innerHTML = html;
+
+                // Start timer
+                this.examTimer = setInterval(() => {
+                    this.timeRemaining--;
+                    const timerElement = document.getElementById('timer');
+                    
+                    if (timerElement) {
+                        timerElement.textContent = this.formatTime(this.timeRemaining);
+                        
+                        // Add warning class when time is low
+                        if (this.timeRemaining <= 60) {
+                            timerElement.classList.add('warning');
+                        }
+                    }
+                    
+                    if (this.timeRemaining <= 0) {
+                        clearInterval(this.examTimer);
+                        this.examTimer = null;
+                        alert('Time is up! Your exam has been auto-submitted.');
+                        this.submitExam(true);
+                    }
+                }, 1000);
+            },
+
+            // Submit Exam
+            submitExam(autoSubmit = false) {
+                if (!this.currentExamId) {
+                    alert('Error: No active exam found!');
+                    return;
+                }
+
+                const exam = this.getExamById(this.currentExamId);
+                if (!exam) {
+                    alert('Error: Exam not found!');
+                    return;
+                }
+
+                const form = document.getElementById('examForm');
+                if (!form) {
+                    alert('Error: Form not found!');
+                    return;
+                }
+
+                // Clear timer
+                if (this.examTimer) {
+                    clearInterval(this.examTimer);
+                    this.examTimer = null;
+                }
+
+                // Collect answers
+                let answers = {};
+                let answeredCount = 0;
+                
+                exam.questions.forEach(q => {
+                    const selected = form.querySelector(`input[name="question_${q.id}"]:checked`);
+                    if (selected) {
+                        answers[q.id] = parseInt(selected.value);
+                        answeredCount++;
+                    } else {
+                        answers[q.id] = -1; // Not answered
+                    }
+                });
+
+                // Warn if not all questions answered (unless auto-submit)
+                if (!autoSubmit && answeredCount < exam.questions.length) {
+                    const proceed = confirm(`You have answered ${answeredCount} out of ${exam.questions.length} questions. Do you want to submit anyway?`);
+                    if (!proceed) {
+                        // Restart timer
+                        this.examTimer = setInterval(() => {
+                            this.timeRemaining--;
+                            const timerElement = document.getElementById('timer');
+                            if (timerElement) {
+                                timerElement.textContent = this.formatTime(this.timeRemaining);
+                                if (this.timeRemaining <= 60) {
+                                    timerElement.classList.add('warning');
+                                }
+                            }
+                            if (this.timeRemaining <= 0) {
+                                clearInterval(this.examTimer);
+                                this.examTimer = null;
+                                alert('Time is up! Your exam has been auto-submitted.');
+                                this.submitExam(true);
+                            }
+                        }, 1000);
+                        return;
+                    }
+                }
+
+                // Calculate score
+                let score = 0;
+                const marksPerQuestion = exam.totalMarks / exam.questions.length;
+                
+                exam.questions.forEach(q => {
+                    if (answers[q.id] === q.correct) {
+                        score += marksPerQuestion;
+                    }
+                });
+
+                score = Math.round(score);
+
+                // Save submission
+                const saved = this.saveSubmission(this.currentExamId, answers, score);
+                
+                if (saved) {
+                    if (!autoSubmit) {
+                        alert('Exam submitted successfully!');
+                    }
+                    this.viewResult(this.currentExamId);
+                } else {
+                    alert('Error saving submission. Please try again.');
+                }
+            },
+
+            // View Result
+            viewResult(examId) {
+                const exam = this.getExamById(examId);
+                const submission = this.getSubmissionStatus(examId);
+                
+                if (!exam || !submission) {
+                    alert('Result not found!');
+                    this.showDashboard();
+                    return;
+                }
+
+                const percentage = (submission.score / exam.totalMarks * 100).toFixed(1);
+                const passed = percentage >= 40;
+                const correctCount = exam.questions.filter((q, i) => submission.answers[q.id] === q.correct).length;
+
+                let html = `
+                    <div class="result-card">
+                        <h3>Exam Result</h3>
+                        <h2>${submission.score} / ${exam.totalMarks}</h2>
+                        <p style="font-size: 18px;">${percentage}% - ${passed ? '✅ Passed' : '❌ Failed'}</p>
+                    </div>
+
+                    <div class="result-details">
+                        <div class="result-item">
+                            <h4>Subject</h4>
+                            <p style="font-size: 18px;">${exam.subject}</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Total Questions</h4>
+                            <p>${exam.questions.length}</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Correct Answers</h4>
+                            <p style="color: #48bb78;">${correctCount}</p>
+                        </div>
+                        <div class="result-item">
+                            <h4>Submitted On</h4>
+                            <p style="font-size: 16px;">${new Date(submission.timestamp).toLocaleDateString()}</p>
+                        </div>
+                    </div>
+
+                    <div class="answer-review">
+                        <h3 style="margin-bottom: 20px; color: #2d3748;">Answer Review</h3>
+                `;
+
+                exam.questions.forEach((q, index) => {
+                    const userAnswer = submission.answers[q.id];
+                    const isCorrect = userAnswer === q.correct;
+                    
+                    html += `
+                        <div class="answer-item ${isCorrect ? 'correct' : 'incorrect'}">
+                            <h4>Question ${index + 1}: ${q.question}</h4>
+                            <p style="margin: 10px 0; color: #718096;">
+                                Your answer: <strong>${userAnswer >= 0 ? q.options[userAnswer] : 'Not answered'}</strong>
+                                ${isCorrect ? '✅' : '❌'}
+                            </p>
+                            ${!isCorrect ? `<p style="color: #48bb78;">Correct answer: <strong>${q.options[q.correct]}</strong></p>` : ''}
+                        </div>
+                    `;
+                });
+
+                html += `
+                    </div>
+                    <div style="margin-top: 30px; text-align: center;">
+                        <button class="btn-primary" onclick="app.showDashboard()">Back to Dashboard</button>
+                    </div>
+                `;
+
+                document.getElementById('contentArea').innerHTML = html;
+            },
+
+            // Show All Results
+            showResults() {
+                // Clear timer if exists
+                if (this.examTimer) {
+                    clearInterval(this.examTimer);
+                    this.examTimer = null;
+                }
+
+                const submissions = JSON.parse(localStorage.getItem('submissions') || '{}');
+                const exams = this.getExams();
+
+                let html = '<h2 style="margin-bottom: 20px; color: #2d3748;">My Results</h2>';
+
+                if (Object.keys(submissions).length === 0) {
+                    html += '<p style="text-align: center; color: #718096; margin-top: 50px; font-size: 18px;">No exam results yet. Start taking exams!</p>';
+                } else {
+                    html += '<div class="result-details">';
+                    
+                    Object.keys(submissions).forEach(examId => {
+                        const exam = this.getExamById(parseInt(examId));
+                        if (!exam) return;
+                        
+                        const submission = submissions[examId];
+                        const percentage = (submission.score / exam.totalMarks * 100).toFixed(1);
+                        
+                        html += `
+                            <div class="result-item" style="cursor: pointer;" onclick="app.viewResult(${examId})">
+                                <h4>${exam.subject}</h4>
+                                <p>${submission.score} / ${exam.totalMarks}</p>
+                                <p style="font-size: 14px; color: #718096;">${percentage}%</p>
+                                <p style="font-size: 12px; color: #a0aec0; margin-top: 10px;">
+                                    ${new Date(submission.timestamp).toLocaleDateString()}
+                                </p>
+                            </div>
+                        `;
+                    });
+                    
+                    html += '</div>';
+                }
+
+                html += '<div style="margin-top: 30px; text-align: center;"><button class="btn-primary" onclick="app.showDashboard()">Back to Dashboard</button></div>';
+
+                document.getElementById('contentArea').innerHTML = html;
+            },
+
+            // Delete Result (for retake)
+            deleteResult(examId) {
+                if (confirm('Are you sure you want to delete this result and retake the exam?')) {
+                    try {
+                        const submissions = JSON.parse(localStorage.getItem('submissions') || '{}');
+                        delete submissions[examId];
+                        localStorage.setItem('submissions', JSON.stringify(submissions));
+                        this.showDashboard();
+                    } catch (e) {
+                        console.error('Error deleting result:', e);
+                        alert('Error deleting result. Please try again.');
+                    }
+                }
+            },
+
+            // Initialize application
+            init() {
+                this.initializeExams();
+                this.showDashboard();
+            }
+        };
+
+        // Start the application when DOM is ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => app.init());
+        } else {
+            app.init();
+        }
+    </script>
+</body>
+</html>
